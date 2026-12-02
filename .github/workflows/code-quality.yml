@@ -12,6 +12,7 @@ jobs:
         
       - name: Set up Node.js (Backend)
         uses: actions/setup-node@v4
+        continue-on-error: true
         with:
           node-version: '20'
           cache: 'npm'
