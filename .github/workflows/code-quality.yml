@@ -7,43 +7,43 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-
       - name: Checkout repository
         uses: actions/checkout@v4
         
-      - name: Set up Node.js
+      - name: Set up Node.js (Backend)
         uses: actions/setup-node@v4
         with:
           node-version: '20'
           cache: 'npm'
-          cache dependency-path: Docker-Compose-Projects\backend\package-lock.json
+          cache-dependency-path: 'Docker-Compose-Projects/backend/package-lock.json'
 
-      - name: Install dependencies
+      - name: Install backend dependencies
         run: npm ci --legacy-peer-deps
-        working-directory: ./backend
+        working-directory: ./Docker-Compose-Projects/backend
 
-      - name: Check formatting (Prettier)
+      - name: Check backend formatting (Prettier)
         run: npm run format:check
-        working-directory: ./backend
+        working-directory: ./Docker-Compose-Projects/backend
 
-      - name: Run linter (ESLint)
+      - name: Run backend linter (ESLint)
         run: npm run lint
-        working-directory: ./backend
+        working-directory: ./Docker-Compose-Projects/backend
       
-      - name: setup react.js
+      - name: Set up Node.js (Frontend)
         uses: actions/setup-node@v4
         with:
           node-version: '20'
           cache: 'npm'
-          cache-dependency-path: Docker-Compose-Projects\frontend\package-lock.json
-      - name: Install dependencies
+          cache-dependency-path: 'Docker-Compose-Projects/frontend/package-lock.json'
+
+      - name: Install frontend dependencies
         run: npm ci --legacy-peer-deps
-        working-directory: ./frontend
+        working-directory: ./Docker-Compose-Projects/frontend
 
-      - name: Check formatting (Prettier)
+      - name: Check frontend formatting (Prettier)
         run: npm run format:check
-        working-directory: ./frontend
+        working-directory: ./Docker-Compose-Projects/frontend
 
-      - name: Run linter (ESLint)
+      - name: Run frontend linter (ESLint)
         run: npm run lint
-        working-directory: ./frontend
+        working-directory: ./Docker-Compose-Projects/frontend
