@@ -39,3 +39,4 @@ jobs:
       - name: Run frontend linter (ESLint)
         run: npm run lint
         working-directory: ./Docker-Compose-Projects/frontend
+        
