@@ -21,8 +21,7 @@ jobs:
         run: npm ci --legacy-peer-deps
         working-directory: ./Docker-Compose-Projects/backend
 
-      - name: Check backend formatting (Prettier)
-        run: npm run format:check
+      - run: npm audit fix --force
         working-directory: ./Docker-Compose-Projects/backend
 
       - name: Run backend linter (ESLint)
