@@ -6,11 +6,6 @@ on:
 
 jobs:
 
-  devsecops:
-    runs-on: ubuntu-latest
-
-    steps:
-
     code-quality:
-        uses: ./.github/workflows/code-quality.yml
+          uses: ./.github/workflows/code-quality.yml
 
