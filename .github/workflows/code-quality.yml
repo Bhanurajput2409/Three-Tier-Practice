@@ -18,7 +18,7 @@ jobs:
           cache-dependency-path: 'Docker-Compose-Projects/backend/package-lock.json'
 
       - name: Install backend dependencies
-        run: npm ci --legacy-peer-deps
+        run: npm ci 
         working-directory: ./Docker-Compose-Projects/backend
 
       - name: Run backend linter (ESLint)
@@ -39,4 +39,4 @@ jobs:
       - name: Run frontend linter (ESLint)
         run: npm run lint
         working-directory: ./Docker-Compose-Projects/frontend
-        
+
