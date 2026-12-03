@@ -1,5 +1,4 @@
 const express = require('express');
-const mysql = require('mysql2/promise'); // Use mysql2/promise for async/await support
 const cors = require('cors');
 const dotenv = require('dotenv');
 dotenv.config();
