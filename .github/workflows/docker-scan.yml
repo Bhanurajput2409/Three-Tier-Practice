@@ -1,0 +1,30 @@
+name: Docker Scan
+on:
+  workflow_call:
+
+jobs:
+  docker-scan:
+    runs-on: ubuntu-latest
+    strategy:
+        fail-fast: false
+        matrix:
+          folder:
+            - Docker-Compose-Projects/backend
+            - Docker-Compose-Projects/frontend
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        
+      - name: Build Node.js Docker image
+        run: docker build -t my-node-app:${{ github.sha }} .
+
+      - name: Run Trivy vulnerability scanner
+        uses: aquasecurity/trivy-action@master
+        with:
+          image-ref: 'my-node-app:${{ github.sha }}'
+          format: 'table'
+          exit-code: '1'
+          ignore-unfixed: true
+          vuln-type: 'os,library'
+          severity: 'CRITICAL,HIGH'
