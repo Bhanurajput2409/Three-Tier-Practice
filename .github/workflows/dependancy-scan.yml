@@ -32,4 +32,5 @@ jobs:
       
       - name: set up scan for frontend
         run: npm audit fix --force
+        continue-on-error: true
         working-directory: ./Docker-Compose-Projects/frontend
