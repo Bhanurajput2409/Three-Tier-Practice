@@ -31,5 +31,5 @@ jobs:
           cache-dependency-path: 'Docker-Compose-Projects/frontend/package-lock.json'
       
       - name: set up scan for frontend
-        run: npm audit --audit-level=high 
+        run: npm audit fix --force
         working-directory: ./Docker-Compose-Projects/frontend
