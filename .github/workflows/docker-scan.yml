@@ -17,7 +17,7 @@ jobs:
         uses: actions/checkout@v7
         
       - name: Build Node.js Docker image
-      - run: docker build -t my-node-app/${{ matrix.folders }}:${{ github.sha }} ${{ matrix.folders }}
+        run: docker build -t my-node-app/${{ matrix.folders }}:${{ github.sha }} ${{ matrix.folders }}
 
       - name: Run Trivy vulnerability scanner
         uses: aquasecurity/trivy-action@master
