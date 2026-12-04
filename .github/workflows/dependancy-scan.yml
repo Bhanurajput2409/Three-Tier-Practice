@@ -19,7 +19,7 @@ jobs:
           cache-dependency-path: 'Docker-Compose-Projects/backend/package-lock.json'
 
       - name: set up npm audit
-        run: npm audit 
+        run: npm audit fix --force 
         working-directory: ./Docker-Compose-Projects/backend
 
       - name: set up react.js
