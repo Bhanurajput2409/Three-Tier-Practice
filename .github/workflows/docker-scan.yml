@@ -6,23 +6,23 @@ jobs:
   docker-scan:
     runs-on: ubuntu-latest
     strategy:
-        fail-fast: false
-        matrix:
-          folder:
-            - Docker-Compose-Projects/backend
-            - Docker-Compose-Projects/frontend
+      fail-fast: false
+      matrix:
+        folder:
+          - Docker-Compose-Projects/backend
+          - Docker-Compose-Projects/frontend
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7
-        
+        uses: actions/checkout@v4
+
       - name: Build Node.js Docker image
-        run: docker build -t my-node-app/${{ matrix.folders }}:${{ github.sha }} ${{ matrix.folders }}
+        run: docker build -t my-node-app/${{ matrix.folder }}:${{ github.sha }} ${{ matrix.folder }}
 
       - name: Run Trivy vulnerability scanner
         uses: aquasecurity/trivy-action@master
         with:
-          image-ref: 'my-node-app/${{ matrix.folders }}:${{ github.sha }}'
+          image-ref: 'my-node-app/${{ matrix.folder }}:${{ github.sha }}'
           format: 'table'
           exit-code: '1'
           ignore-unfixed: true
