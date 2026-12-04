@@ -1,0 +1,35 @@
+name: Dependency Scan
+
+on:
+  workflow_call:
+
+jobs:
+  dependency-scan:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: set up node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: 'Docker-Compose-Projects/backend/package-lock.json'
+
+      - name: set up npm audit
+        run: npm audit 
+        working-directory: ./Docker-Compose-Projects/backend
+
+      - name: set up react.js
+        uses: actions/setup-node@v4
+
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: 'Docker-Compose-Projects/frontend/package-lock.json'
+      
+      - name: set up scan for frontend
+        run: npm audit --audit-level=high 
+        working-directory: ./Docker-Compose-Projects/frontend
